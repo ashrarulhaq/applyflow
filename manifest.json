@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Job Application Tracker & Session Timer",
+  "name": "ApplyFlow - Job Tracker & Session Timer",
   "version": "1.0.0",
-  "description": "Track job applications, roles, company names, dashboard links, and session timers with Google Sheets integration.",
+  "description": "Track job applications, roles, company names, dashboard links, and search session timers with instant Google Sheets integration.",
   "permissions": [
     "storage",
     "activeTab",

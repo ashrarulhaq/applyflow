@@ -1,6 +1,6 @@
-# 🚀 Job Application Tracker & Session Timer Chrome Extension
+# 🚀 ApplyFlow - Job Application Tracker & Session Timer Chrome Extension
 
-A feature-rich Chrome Extension (Manifest V3) designed to track job application counts, job roles, company names, career dashboard links, search session timers, and auto-sync entries directly into a **Google Sheet**.
+**ApplyFlow** is a powerful Chrome Extension (Manifest V3) designed to track job application counts, job roles, company names, career dashboard links, search session timers, and auto-sync entries directly into a **Google Sheet** with zero lag.
 
 ---
 
@@ -14,11 +14,12 @@ A feature-rich Chrome Extension (Manifest V3) designed to track job application 
    - Tracks **Today's Applied Count** and **Total Applications** counter.
    - Displays real-time badge on extension icon showing today's count.
 
-3. **🤖 Automatic Tab Detection**:
-   - 1-Click "Auto-detect Tab" extracts company name, job role, and career dashboard link from active job site pages (LinkedIn, Indeed, Greenhouse, Lever, Workday, etc.).
+3. **🤖 Automatic Tab & Auto-Submit Detection**:
+   - Auto-extracts company name, job role, and career dashboard link from active job site pages (LinkedIn, Indeed, Greenhouse, Lever, Workday, etc.).
+   - Auto-detects when clicking "Submit Application" on job sites and shows a floating status toast!
 
-4. **🟢 Direct Google Sheets Integration**:
-   - Syncs every logged job directly into your Google Sheet via a free Google Apps Script Webhook.
+4. **⚡ Instant Google Sheets Integration**:
+   - Real-time zero-lag async sync into your Google Sheet via a free Google Apps Script Webhook.
    - Fallback offline storage: Saves applications locally and supports **Sync Unsent Jobs** or **Export to CSV**.
 
 ---
@@ -29,7 +30,7 @@ A feature-rich Chrome Extension (Manifest V3) designed to track job application 
 2. Enable **Developer mode** (toggle in the top-right corner).
 3. Click **Load unpacked** (top-left).
 4. Select this directory: `C:\Users\niyaz\Documents\projects\jobtracking`.
-5. Pin the **Job Application Tracker** extension to your browser toolbar!
+5. Pin **ApplyFlow** to your browser toolbar!
 
 ---
 
@@ -45,7 +46,7 @@ A feature-rich Chrome Extension (Manifest V3) designed to track job application 
    - **Who has access**: `Anyone`
 7. Click **Deploy**, authorize permissions when prompted.
 8. Copy the generated **Web App URL**.
-9. In the Chrome Extension, open **⚡ Settings**, paste the URL into **Google Apps Script Webhook URL**, and click **Save Settings**.
+9. In ApplyFlow, open **⚡ Settings**, paste the URL into **Google Apps Script Webhook URL**, and click **Save Settings**.
 
 Done! Any job logged in the extension will now instantly populate as a new row in your Google Sheet!
 
@@ -58,6 +59,6 @@ Done! Any job logged in the extension will now instantly populate as a new row i
 - `popup/popup.html` - HTML Interface (Timer, Job Form, History, Settings)
 - `popup/popup.css` - Custom styling & layout
 - `popup/popup.js` - Popup logic, timer controls, auto-fill script, CSV export
-- `content/content.js` - Content script for extracting job info from web pages
+- `content/content.js` - Content script for auto-detection and on-page toasts
 - `google-apps-script.js` - Webhook script template for Google Sheets
 - `icons/` - Extension icons (16px, 48px, 128px)
