@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header with Timer -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <h1>Job Tracker</h1>
+        </div>
+        <div class="timer-widget">
+          <div class="timer-display" id="timerDisplay">00:00:00</div>
+          <button id="toggleTimerBtn" class="btn btn-timer btn-start" title="Start/Pause Timer">
+            <svg id="timerIcon" class="icon" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </button>
+          <button id="resetTimerBtn" class="btn btn-timer-reset" title="Reset Session Timer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Bar -->
+      <div class="metrics-bar">
+        <div class="metric-card">
+          <span class="metric-value" id="todayCount">0</span>
+          <span class="metric-label">Today</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value" id="totalCount">0</span>
+          <span class="metric-label">Total Applied</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value" id="sheetStatusBadge">Disconnected</span>
+          <span class="metric-label">Google Sheet</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="tab-add">+ Log Job</button>
+      <button class="tab-btn" data-tab="tab-history">History (<span id="historyBadge">0</span>)</button>
+      <button class="tab-btn" data-tab="tab-settings">⚡ Settings</button>
+    </nav>
+
+    <!-- Main Content Body -->
+    <main class="content-body">
+      <!-- Tab 1: Log New Job -->
+      <section id="tab-add" class="tab-content active">
+        <div class="card">
+          <div class="card-header">
+            <h3>New Application</h3>
+            <button id="autoFillBtn" class="btn btn-secondary btn-sm">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              Auto-detect Tab
+            </button>
+          </div>
+          
+          <form id="jobForm" class="job-form">
+            <div class="form-group">
+              <label for="companyName">Company Name *</label>
+              <input type="text" id="companyName" placeholder="e.g. Google, Stripe, Microsoft" required>
+            </div>
+
+            <div class="form-group">
+              <label for="jobRole">Job Role / Title *</label>
+              <input type="text" id="jobRole" placeholder="e.g. Senior Frontend Engineer" required>
+            </div>
+
+            <div class="form-group">
+              <label for="dashboardLink">Career Dashboard / Job Link *</label>
+              <input type="url" id="dashboardLink" placeholder="https://careers.company.com/job/123" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group half">
+                <label for="jobStatus">Status</label>
+                <select id="jobStatus">
+                  <option value="Applied">Applied</option>
+                  <option value="Interviewing">Interviewing</option>
+                  <option value="Saved">Saved for later</option>
+                  <option value="Offer">Offer Received</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+
+              <div class="form-group half">
+                <label for="jobLocation">Location / Remote</label>
+                <input type="text" id="jobLocation" placeholder="Remote / NY">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="jobNotes">Notes (Optional)</label>
+              <input type="text" id="jobNotes" placeholder="Referred by John, salary $150k, etc.">
+            </div>
+
+            <button type="submit" id="saveJobBtn" class="btn btn-primary btn-block">
+              Save & Sync Application
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Tab 2: History -->
+      <section id="tab-history" class="tab-content">
+        <div class="history-controls">
+          <input type="text" id="searchHistory" placeholder="Search company or role...">
+          <button id="exportCsvBtn" class="btn btn-secondary btn-sm">Export CSV</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="empty-state">No job applications logged yet.</div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Settings & Google Sheets Setup -->
+      <section id="tab-settings" class="tab-content">
+        <div class="card">
+          <h3>Google Sheets Integration</h3>
+          <p class="settings-desc">Connect your Google Sheet via a free Google Apps Script Web App URL to automatically sync applications in real-time.</p>
+          
+          <div class="form-group">
+            <label for="webhookUrl">Google Apps Script Webhook URL</label>
+            <input type="url" id="webhookUrl" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+
+          <div class="form-group toggle-group">
+            <label class="toggle-label" for="autoSubmitToggle">
+              <input type="checkbox" id="autoSubmitToggle" checked>
+              <span>⚡ Auto-detect & Log when clicking "Submit / Apply" on job sites</span>
+            </label>
+          </div>
+
+          <div class="button-group">
+            <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+            <button id="testConnectionBtn" class="btn btn-secondary">Test Connection</button>
+            <button id="syncAllBtn" class="btn btn-secondary">Sync Unsent Jobs</button>
+          </div>
+
+          <div class="guide-box">
+            <h4>📋 How to set up Google Sheets sync:</h4>
+            <ol>
+              <li>Open a new <strong>Google Sheet</strong>.</li>
+              <li>Go to <strong>Extensions</strong> &rarr; <strong>Apps Script</strong>.</li>
+              <li>Paste the Apps Script template code (click below to copy).</li>
+              <li>Click <strong>Deploy</strong> &rarr; <strong>New deployment</strong>.</li>
+              <li>Select type: <strong>Web app</strong>, Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>.</li>
+              <li>Copy the Web App URL and paste it above!</li>
+            </ol>
+            <button id="copyAppsScriptBtn" class="btn btn-sm btn-outline">Copy Apps Script Code</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
