@@ -29,7 +29,7 @@
 1. Open Chrome and navigate to `chrome://extensions/`.
 2. Enable **Developer mode** (toggle in the top-right corner).
 3. Click **Load unpacked** (top-left).
-4. Select this directory: `C:\Users\niyaz\Documents\projects\jobtracking`.
+4. Select the downloaded extension folder (e.g. `path/to/applyflow`).
 5. Pin **ApplyFlow** to your browser toolbar!
 
 ---
